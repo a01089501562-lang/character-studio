@@ -17,8 +17,10 @@
   position: fixed;
   z-index: 2147483647;
   pointer-events: none;
-  translate: -50% 0;
-  font-size: 52px;
+  left: 50%;
+  top: 38%;
+  translate: -50% -50%;
+  font-size: clamp(76px, 12vw, 132px);
   line-height: 1;
 }
 @media (prefers-reduced-motion: no-preference) {

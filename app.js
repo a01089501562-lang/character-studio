@@ -1,15 +1,12 @@
 import {lessons,artworks,selfChecks,turnaroundChecks} from './lesson-data.js';
 'use strict';
 let clickAudio;
-function showPartyPopper(button) {
+function showPartyPopper() {
   document.querySelector('.submission-popper')?.remove();
   const popper = document.createElement('span');
   popper.className = 'submission-popper';
   popper.setAttribute('aria-hidden', 'true');
   popper.textContent = '🎉';
-  const rect = button.getBoundingClientRect();
-  popper.style.left = Math.max(36, Math.min(innerWidth - 36, rect.left + rect.width / 2)) + 'px';
-  popper.style.top = Math.max(12, rect.top - 66) + 'px';
   document.body.append(popper);
   setTimeout(() => popper.remove(), 900);
 }
@@ -33,10 +30,10 @@ function playFanfare(audio) {
   });
 }
 document.addEventListener('click', async event => {
-  const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"]');
+  const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"], [data-submission-fanfare]');
   if (!event.isTrusted || !button || button.matches(':disabled, [aria-disabled="true"]')) return;
   const celebrate = button.hasAttribute('data-submission-fanfare');
-  if (celebrate) showPartyPopper(button);
+  if (celebrate) showPartyPopper();
   try {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
@@ -85,6 +82,6 @@ document.querySelector('#printButton').addEventListener('click',()=>window.print
 document.querySelector('#resetButton').addEventListener('click',()=>{if(!confirm('이 기기에 저장된 기획 메모와 체크리스트를 초기화할까요?'))return;state={checks:{},notes:{}};document.querySelectorAll('[data-check]').forEach(el=>el.checked=false);document.querySelectorAll('.notebook input,.notebook textarea').forEach(el=>el.value='');persist();updateProgress();});
 const config=window.STUDIO_CONFIG||{};let url;try{url=new URL(config.submissionUrl);if(!['https:','mailto:'].includes(url.protocol))url=null;}catch{url=null;}
 const submissionArea=document.querySelector('#submissionArea');
-if(url){const link=document.createElement('a');link.href=url.href;if(url.protocol==='https:'){link.target='_blank';link.rel='noopener noreferrer';}link.className='button primary';link.textContent=config.submissionLabel||'작품 제출하기';const note=document.createElement('p');note.textContent=config.submissionNote||'외부 제출처의 안내에 따라 제출하세요.';submissionArea.append(link,note);}else{submissionArea.innerHTML='<div class="submission-wait"><strong>제출처 준비 중</strong>작품을 저장하고 선생님의 안내를 기다리세요.</div>';}
+if(url){const link=document.createElement('a');link.href=url.href;if(url.protocol==='https:'){link.target='_blank';link.rel='noopener noreferrer';}link.dataset.submissionFanfare='';link.className='button primary';link.textContent=config.submissionLabel||'작품 제출하기';const note=document.createElement('p');note.textContent=config.submissionNote||'외부 제출처의 안내에 따라 제출하세요.';submissionArea.append(link,note);}else{submissionArea.innerHTML='<div class="submission-wait"><strong>제출처 준비 중</strong>작품을 저장하고 선생님의 안내를 기다리세요.</div>';}
 
 window.STUDIO_STATE={get:()=>JSON.parse(JSON.stringify(state)),set:(value)=>{state=value;document.querySelectorAll("[data-check]").forEach(el=>el.checked=state.checks[el.dataset.check]===true);["characterName","personality","features"].forEach(id=>document.getElementById(id).value=state.notes[id]||"");updateProgress();}};
