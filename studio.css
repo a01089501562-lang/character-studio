@@ -44,12 +44,12 @@ body .account-panel button,
     #526c23 url("assets/drawing-button-green.jpg") center / cover no-repeat;
 }
 
-#printButton,
-#submissionArea input[type="file"]::file-selector-button {
+#printButton {
   background: #f7b1cf url("assets/print-button.jpg") center / cover no-repeat;
   color: #491533 !important;
 }
 
+#submissionArea input[type="file"]::file-selector-button,
 #submissionArea .cs-button {
   background: linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%)),
     #282828 url("assets/submit-button.jpg") center / cover no-repeat;
