@@ -72,3 +72,37 @@ body .account-panel button,
 .shoe-trail i:nth-child(even) {
   transform: translateY(-4px) rotate(9deg) scaleX(-1);
 }
+
+.prep {
+  position: relative;
+  margin-top: 58px;
+}
+.prep-lumi {
+  position: absolute;
+  right: 22px;
+  bottom: calc(100% - 6px);
+  pointer-events: none;
+}
+.completion-stamp {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 4px;
+  padding: 2px 12px;
+  border: 3px double currentColor;
+  border-radius: 45% 38% 42% 34% / 23% 29% 24% 32%;
+  color: #7542a2;
+  font-weight: 800;
+  font-size: 21px;
+  transform: rotate(-6deg);
+}
+#selfChecks:has(input:checked):not(:has(input:not(:checked))) + .stamp-status .completion-stamp {
+  display: inline-flex;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .completion-stamp { animation: stamp-in .24s ease-out; }
+  @keyframes stamp-in {
+    from { opacity: 0; transform: translateY(-4px) rotate(-12deg) scale(1.18); }
+    to { opacity: 1; transform: rotate(-6deg); }
+  }
+}
