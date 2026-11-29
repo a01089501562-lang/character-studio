@@ -63,8 +63,8 @@ body .account-panel button,
   vertical-align: middle;
 }
 .shoe-trail i {
-  width: 10px;
-  height: 19px;
+  width: 20px;
+  height: 38px;
   border-radius: 60% 48% 42% 46%;
   background: linear-gradient(to bottom, #8ed6bc 62%, transparent 62% 73%, #8ed6bc 73%);
   transform: rotate(23deg);
