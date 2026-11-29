@@ -40,8 +40,8 @@ body .account-panel button,
 #basicDrawingOpen,
 #turnOpen,
 #motionDrawingOpen {
-  background: #f7b1cf url("assets/print-button.jpg") center / cover no-repeat;
-  color: #491533 !important;
+  background: #8ed6bc;
+  color: #34314d !important;
 }
 
 #printButton {
