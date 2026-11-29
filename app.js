@@ -13,21 +13,52 @@ function showPartyPopper() {
 
 function playFanfare(audio) {
   const start = audio.currentTime;
-  [523.25, 659.25, 783.99, 1046.5].forEach((pitch, index) => {
-    const onset = start + index * 0.11;
-    const end = onset + (index === 3 ? 0.32 : 0.1);
-    const note = audio.createOscillator();
+  // Offset, length and pitches (bass, harmony, melody) for each brass hit.
+  const score = [
+    [0,    0.19, [130.81, 329.63, 523.25]],
+    [0.25, 0.09, [130.81, 329.63, 523.25]],
+    [0.38, 0.09, [164.81, 392.00, 659.25]],
+    [0.51, 0.22, [98.00, 493.88, 783.99]],
+    [0.81, 0.12, [98.00, 392.00, 587.33]],
+    [0.98, 0.70, [130.81, 523.25, 659.25, 1046.50]],
+  ];
+  const brass = audio.createBiquadFilter();
+  brass.type = 'lowpass';
+  brass.frequency.value = 2400;
+  brass.connect(audio.destination);
+  for (const [offset, length, pitches] of score) {
+    const onset = start + offset;
+    const end = onset + length;
+    for (const [voice, pitch] of pitches.entries()) {
+      const note = audio.createOscillator();
+      const gain = audio.createGain();
+      note.type = voice === 0 ? 'triangle' : 'sawtooth';
+      note.frequency.value = pitch;
+      const level = voice === 0 ? 0.15 : 0.061;
+      gain.gain.setValueAtTime(0.0001, onset);
+      gain.gain.linearRampToValueAtTime(level, onset + 0.018);
+      gain.gain.exponentialRampToValueAtTime(level * 0.64, end - 0.045);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      note.connect(gain);
+      gain.connect(brass);
+      note.start(onset);
+      note.stop(end);
+    }
+  }
+  for (const offset of [0, 0.51, 0.98]) {
+    const onset = start + offset;
+    const drum = audio.createOscillator();
     const gain = audio.createGain();
-    note.type = 'triangle';
-    note.frequency.value = pitch;
-    gain.gain.setValueAtTime(0.0001, onset);
-    gain.gain.exponentialRampToValueAtTime(0.12, onset + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, end);
-    note.connect(gain);
+    drum.frequency.setValueAtTime(145, onset);
+    drum.frequency.exponentialRampToValueAtTime(58, onset + 0.18);
+    gain.gain.setValueAtTime(0, onset);
+    gain.gain.linearRampToValueAtTime(0.20, onset + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, onset + 0.23);
+    drum.connect(gain);
     gain.connect(audio.destination);
-    note.start(onset);
-    note.stop(end);
-  });
+    drum.start(onset);
+    drum.stop(onset + 0.23);
+  }
 }
 document.addEventListener('click', async event => {
   const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"], [data-submission-fanfare]');
