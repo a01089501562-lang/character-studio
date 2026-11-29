@@ -12,3 +12,21 @@
 .cs-status.is-error{color:#c0392b;font-weight:700}
 @media(max-width:520px){.cs-submit .cs-row{grid-template-columns:1fr}}
 @media print{.cs-submit{display:none}}
+
+.submission-popper {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  translate: -50% 0;
+  font-size: 52px;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .submission-popper { animation: submission-pop 900ms ease-out both; }
+  @keyframes submission-pop {
+    0% { transform: translateY(12px) scale(.45) rotate(-18deg); opacity: 0; }
+    25% { transform: scale(1.15) rotate(5deg); opacity: 1; }
+    70% { opacity: 1; }
+    100% { transform: translateY(-10px); opacity: 0; }
+  }
+}

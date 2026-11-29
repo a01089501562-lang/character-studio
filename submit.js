@@ -15,7 +15,7 @@
       '<p class="small">동작 시트는 필수이며 기본형과 3면도는 선택할 수 있어요. 파일은 최대 3개, 파일당 10MB PNG까지 보낼 수 있습니다. 작품은 선생님의 Google 드라이브에 저장되고 이메일로 전달됩니다.</p>' +
       '<p class="small">로그인 후 승인된 학급을 선택하고 제출하면 엑셀의 작품 제출 현황에도 반영됩니다. 이메일 제출과 로그인 전 제출은 자동으로 반영되지 않습니다.</p>' +
       '<label>선생님께 남길 말 (선택)<textarea name="message" rows="2" maxlength="500"></textarea></label>' +
-      '<button type="submit" class="cs-button">작품 제출하기</button>' +
+      '<button type="submit" class="cs-button" data-submission-fanfare>작품 제출하기</button>' +
       '<p class="cs-status" role="status" aria-live="polite"></p></form>';
     var form = area.querySelector('form');
     var status = form.querySelector('.cs-status');

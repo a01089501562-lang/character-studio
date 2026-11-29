@@ -1,14 +1,48 @@
 import {lessons,artworks,selfChecks,turnaroundChecks} from './lesson-data.js';
 'use strict';
 let clickAudio;
+function showPartyPopper(button) {
+  document.querySelector('.submission-popper')?.remove();
+  const popper = document.createElement('span');
+  popper.className = 'submission-popper';
+  popper.setAttribute('aria-hidden', 'true');
+  popper.textContent = '🎉';
+  const rect = button.getBoundingClientRect();
+  popper.style.left = Math.max(36, Math.min(innerWidth - 36, rect.left + rect.width / 2)) + 'px';
+  popper.style.top = Math.max(12, rect.top - 66) + 'px';
+  document.body.append(popper);
+  setTimeout(() => popper.remove(), 900);
+}
+
+function playFanfare(audio) {
+  const start = audio.currentTime;
+  [523.25, 659.25, 783.99, 1046.5].forEach((pitch, index) => {
+    const onset = start + index * 0.11;
+    const end = onset + (index === 3 ? 0.32 : 0.1);
+    const note = audio.createOscillator();
+    const gain = audio.createGain();
+    note.type = 'triangle';
+    note.frequency.value = pitch;
+    gain.gain.setValueAtTime(0.0001, onset);
+    gain.gain.exponentialRampToValueAtTime(0.12, onset + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, end);
+    note.connect(gain);
+    gain.connect(audio.destination);
+    note.start(onset);
+    note.stop(end);
+  });
+}
 document.addEventListener('click', async event => {
   const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"]');
   if (!event.isTrusted || !button || button.matches(':disabled, [aria-disabled="true"]')) return;
+  const celebrate = button.hasAttribute('data-submission-fanfare');
+  if (celebrate) showPartyPopper(button);
   try {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) return;
     clickAudio ??= new Audio();
     if (clickAudio.state !== 'running') await clickAudio.resume();
+    if (celebrate) return playFanfare(clickAudio);
     const start = clickAudio.currentTime;
     const tone = clickAudio.createOscillator();
     const volume = clickAudio.createGain();
