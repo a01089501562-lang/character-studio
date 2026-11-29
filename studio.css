@@ -45,7 +45,7 @@ body .account-panel button,
 }
 
 #printButton {
-  background: #f7b1cf url("assets/print-button.jpg") center / cover no-repeat;
+  background: #fff;
   color: #491533 !important;
 }
 
