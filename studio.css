@@ -54,3 +54,21 @@ body .account-panel button,
   background: linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%)),
     #282828 url("assets/submit-button.jpg") center / cover no-repeat;
 }
+
+.shoe-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: .35em;
+  vertical-align: middle;
+}
+.shoe-trail i {
+  width: 10px;
+  height: 19px;
+  border-radius: 60% 48% 42% 46%;
+  background: linear-gradient(to bottom, #8ed6bc 62%, transparent 62% 73%, #8ed6bc 73%);
+  transform: rotate(23deg);
+}
+.shoe-trail i:nth-child(even) {
+  transform: translateY(-4px) rotate(9deg) scaleX(-1);
+}
