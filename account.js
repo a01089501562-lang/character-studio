@@ -1,4 +1,4 @@
-import "./app.js";
+import "./app.js?v=fanfare2";
 const api = window.STUDIO_CONFIG?.apiUrl;
 if (api) start();
 function start() {
