@@ -37,3 +37,10 @@ body .account-panel button,
 }
 
 .toggle { color: white; }
+
+#basicDrawingOpen,
+#turnOpen,
+#motionDrawingOpen {
+  background: linear-gradient(rgb(25 48 8 / 56%), rgb(25 48 8 / 56%)),
+    #526c23 url("assets/drawing-button-green.jpg") center / cover no-repeat;
+}
