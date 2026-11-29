@@ -1,5 +1,31 @@
 import {lessons,artworks,selfChecks,turnaroundChecks} from './lesson-data.js';
 'use strict';
+let clickAudio;
+document.addEventListener('click', async event => {
+  const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"]');
+  if (!event.isTrusted || !button || button.matches(':disabled, [aria-disabled="true"]')) return;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    clickAudio ??= new Audio();
+    if (clickAudio.state !== 'running') await clickAudio.resume();
+    const start = clickAudio.currentTime;
+    const tone = clickAudio.createOscillator();
+    const volume = clickAudio.createGain();
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(1500, start);
+    tone.frequency.exponentialRampToValueAtTime(340, start + 0.025);
+    volume.gain.setValueAtTime(0.0001, start);
+    volume.gain.exponentialRampToValueAtTime(0.09, start + 0.002);
+    volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.03);
+    tone.connect(volume);
+    volume.connect(clickAudio.destination);
+    tone.start(start);
+    tone.stop(start + 0.032);
+  } catch {
+    // Button actions also work when the browser blocks audio.
+  }
+}, true);
 let state = {checks:{},notes:{}};
 const storageKey='character-studio-v1';
 try { const saved=JSON.parse(localStorage.getItem(storageKey)); if(saved && typeof saved.checks==='object' && saved.checks && typeof saved.notes==='object' && saved.notes) state=saved; } catch {}
