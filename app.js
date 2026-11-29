@@ -1,6 +1,8 @@
 import {lessons,artworks,selfChecks,turnaroundChecks} from './lesson-data.js';
 'use strict';
 let clickAudio;
+const practiceVoice = new Audio(new URL('./assets/lets-go.wav', import.meta.url));
+practiceVoice.preload = 'auto';
 function showPartyPopper() {
   document.querySelector('.submission-popper')?.remove();
   const popper = document.createElement('span');
@@ -61,8 +63,13 @@ function playFanfare(audio) {
   }
 }
 document.addEventListener('click', async event => {
-  const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"], [data-submission-fanfare]');
+  const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"], [data-submission-fanfare], .practice-start');
   if (!event.isTrusted || !button || button.matches(':disabled, [aria-disabled="true"]')) return;
+  if (button.matches('.practice-start')) {
+    practiceVoice.currentTime = 0;
+    practiceVoice.play().catch(() => {});
+    return;
+  }
   const celebrate = button.hasAttribute('data-submission-fanfare');
   if (celebrate) showPartyPopper();
   try {

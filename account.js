@@ -1,4 +1,4 @@
-import "./app.js?v=brass1";
+import "./app.js?v=letsgo1";
 const api = window.STUDIO_CONFIG?.apiUrl;
 if (api) start();
 function start() {
