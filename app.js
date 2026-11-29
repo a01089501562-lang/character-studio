@@ -62,22 +62,33 @@ function playFanfare(audio) {
     drum.stop(onset + 0.23);
   }
 }
+async function enableAudio() {
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) return;
+  clickAudio ??= new Context();
+  if (clickAudio.state !== 'running') await clickAudio.resume();
+}
+document.addEventListener('submit', event => {
+  if (event.target.matches('.cs-submit')) enableAudio().catch(() => {});
+}, true);
+window.addEventListener('studio-submission-complete', () => {
+  const checks = [...document.querySelectorAll('[data-check]')];
+  if (!checks.length || !checks.every(check => check.checked)) return;
+  showPartyPopper();
+  enableAudio().then(() => { if (clickAudio) playFanfare(clickAudio); }).catch(() => {});
+});
 document.addEventListener('click', async event => {
-  const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"], [data-submission-fanfare], .practice-start');
+  const button = event.target.closest?.('button, input[type="button"], input[type="submit"], [role="button"], .practice-start');
   if (!event.isTrusted || !button || button.matches(':disabled, [aria-disabled="true"]')) return;
   if (button.matches('.practice-start')) {
     practiceVoice.currentTime = 0;
     practiceVoice.play().catch(() => {});
     return;
   }
-  const celebrate = button.hasAttribute('data-submission-fanfare');
-  if (celebrate) showPartyPopper();
+  if (button.matches('.cs-submit [type="submit"]')) return;
   try {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
-    clickAudio ??= new Audio();
-    if (clickAudio.state !== 'running') await clickAudio.resume();
-    if (celebrate) return playFanfare(clickAudio);
+    await enableAudio();
+    if (!clickAudio) return;
     const start = clickAudio.currentTime;
     const tone = clickAudio.createOscillator();
     const volume = clickAudio.createGain();
@@ -120,6 +131,6 @@ document.querySelector('#printButton').addEventListener('click',()=>window.print
 document.querySelector('#resetButton').addEventListener('click',()=>{if(!confirm('이 기기에 저장된 기획 메모와 체크리스트를 초기화할까요?'))return;state={checks:{},notes:{}};document.querySelectorAll('[data-check]').forEach(el=>el.checked=false);document.querySelectorAll('.notebook input,.notebook textarea').forEach(el=>el.value='');persist();updateProgress();});
 const config=window.STUDIO_CONFIG||{};let url;try{url=new URL(config.submissionUrl);if(!['https:','mailto:'].includes(url.protocol))url=null;}catch{url=null;}
 const submissionArea=document.querySelector('#submissionArea');
-if(url){const link=document.createElement('a');link.href=url.href;if(url.protocol==='https:'){link.target='_blank';link.rel='noopener noreferrer';}link.dataset.submissionFanfare='';link.className='button primary';link.textContent=config.submissionLabel||'작품 제출하기';const note=document.createElement('p');note.textContent=config.submissionNote||'외부 제출처의 안내에 따라 제출하세요.';submissionArea.append(link,note);}else{submissionArea.innerHTML='<div class="submission-wait"><strong>제출처 준비 중</strong>작품을 저장하고 선생님의 안내를 기다리세요.</div>';}
+if(url){const link=document.createElement('a');link.href=url.href;if(url.protocol==='https:'){link.target='_blank';link.rel='noopener noreferrer';}link.className='button primary';link.textContent=config.submissionLabel||'작품 제출하기';const note=document.createElement('p');note.textContent=config.submissionNote||'외부 제출처의 안내에 따라 제출하세요.';submissionArea.append(link,note);}else{submissionArea.innerHTML='<div class="submission-wait"><strong>제출처 준비 중</strong>작품을 저장하고 선생님의 안내를 기다리세요.</div>';}
 
 window.STUDIO_STATE={get:()=>JSON.parse(JSON.stringify(state)),set:(value)=>{state=value;document.querySelectorAll("[data-check]").forEach(el=>el.checked=state.checks[el.dataset.check]===true);["characterName","personality","features"].forEach(id=>document.getElementById(id).value=state.notes[id]||"");updateProgress();}};

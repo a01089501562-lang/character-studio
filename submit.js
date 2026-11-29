@@ -15,7 +15,7 @@
       '<p class="small">동작 시트는 필수이며 기본형과 3면도는 선택할 수 있어요. 파일은 최대 3개, 파일당 10MB PNG까지 보낼 수 있습니다. 작품은 선생님의 Google 드라이브에 저장되고 이메일로 전달됩니다.</p>' +
       '<p class="small">로그인 후 승인된 학급을 선택하고 제출하면 엑셀의 작품 제출 현황에도 반영됩니다. 이메일 제출과 로그인 전 제출은 자동으로 반영되지 않습니다.</p>' +
       '<label>선생님께 남길 말 (선택)<textarea name="message" rows="2" maxlength="500"></textarea></label>' +
-      '<button type="submit" class="cs-button" data-submission-fanfare>작품 제출하기</button>' +
+      '<button type="submit" class="cs-button">작품 제출하기</button>' +
       '<p class="cs-status" role="status" aria-live="polite"></p></form>';
     var form = area.querySelector('form');
     var status = form.querySelector('.cs-status');
@@ -69,10 +69,11 @@
         result = await response.json();
         }
         if (!result.ok) throw new Error(result.error || '서버가 제출 완료를 확인하지 못했습니다.');
-        if (!Array.isArray(result.files)) throw new Error('응답 형식을 확인하지 못했습니다.');
+        if (!Array.isArray(result.files) || result.files.length !== picks.length) throw new Error('응답 형식을 확인하지 못했습니다.');
         say('제출 완료! ' + result.files.length + '개 파일이 선생님께 전달되었어요.' +
           (send ? (result.recorded ? ' 학급의 작품 제출 현황에도 반영되었어요.' : ' 제출 현황 저장에는 실패했어요. 파일을 다시 제출하지 말고 선생님께 확인하세요.') :
             ' 로그인 전 제출이므로 학급의 작품 제출 현황에는 자동 반영되지 않아요.'), 'ok');
+        window.dispatchEvent(new Event('studio-submission-complete'));
         form.elements.namedItem('action').value = '';
         form.elements.namedItem('basic').value = '';
         form.elements.namedItem('turnaround').value = '';
