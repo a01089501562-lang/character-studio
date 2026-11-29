@@ -31,8 +31,7 @@ input[type="file"]::file-selector-button {
 .zoom,
 .toggle,
 body .account-panel button,
-.turn-layer-row .turn-layer-select,
-#submissionArea input[type="file"]::file-selector-button {
+.turn-layer-row .turn-layer-select {
   background-color: var(--button-lavender);
 }
 
@@ -43,4 +42,15 @@ body .account-panel button,
 #motionDrawingOpen {
   background: linear-gradient(rgb(25 48 8 / 56%), rgb(25 48 8 / 56%)),
     #526c23 url("assets/drawing-button-green.jpg") center / cover no-repeat;
+}
+
+#printButton,
+#submissionArea input[type="file"]::file-selector-button {
+  background: #f7b1cf url("assets/print-button.jpg") center / cover no-repeat;
+  color: #491533 !important;
+}
+
+#submissionArea .cs-button {
+  background: linear-gradient(rgb(0 0 0 / 48%), rgb(0 0 0 / 48%)),
+    #282828 url("assets/submit-button.jpg") center / cover no-repeat;
 }
