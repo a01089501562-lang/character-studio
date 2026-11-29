@@ -9,7 +9,7 @@ function start() {
   document.querySelector("main").prepend(panel);
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "account.css";
+  style.href = "account.css?v=records-bg-1";
   document.head.append(style);
   const body = panel.querySelector("#account-body"),
     status = panel.querySelector("#account-status");
