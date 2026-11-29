@@ -26,3 +26,6 @@ input[type="file"]::file-selector-button {
     filter: brightness(.93);
   }
 }
+#submissionArea input[type="file"]::file-selector-button {
+  background-color: #8061ad;
+}
