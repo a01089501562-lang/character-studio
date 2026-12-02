@@ -7,3 +7,5 @@ The user's standing preference is: complete the requested work, validate it, com
 Keep unrelated changes, reference files, backups, and credentials out of task commits. Report delivery status in Korean.
 
 When resuming deployment or authentication setup, read [HANDOFF.md](HANDOFF.md) for the latest checkpoint before taking action. Update it when the deployment state changes; never record passwords, secrets, tokens, or OAuth query strings.
+
+For requests to create or revise a project video, also follow [.agents/skills/character-studio-video/SKILL.md](.agents/skills/character-studio-video/SKILL.md).
