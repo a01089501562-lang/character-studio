@@ -34,8 +34,8 @@ function Flow({items, ending}) {
 }
 
 function Visual({kind, second, frame}) {
-  if (['first','final','end'].includes(kind)) {
-    const final = kind === 'end';
+  if (['compare','end'].includes(kind)) {
+    const final = kind === 'end' || second;
     return <div style={{...row, gap: 40}}>
       <div style={{width: 330}}><div style={{fontSize: 21, color: teal, fontWeight: 700}}>{final ? '11월 29일 · 최종 화면' : '11월 5일 · 첫 커밋 화면'}</div>
       <div style={{fontSize: 41, fontWeight: 800, lineHeight: 1.4, marginTop: 16, whiteSpace: 'pre-line'}}>{final ? '기본형에서\n작품 제출까지' : '나의 캐릭터에\n움직임을 더하다.'}</div></div>
@@ -44,7 +44,8 @@ function Visual({kind, second, frame}) {
     </div>;
   }
   if(kind === 'sketch') return <div style={row}><Card label="구조 가이드"><Art file="base-guide" width={320}/></Card><b style={{fontSize:42}}>→</b><Card label="기본형 예시"><Art file="base" width={320}/></Card></div>;
-  if(kind === 'turn') return <Card label="정면 · 측면 · 후면"><Art file={second ? 'turnaround-guides' : 'turnaround'} width={890} height={310}/></Card>;
+  if (kind === 'palette') return <div style={row}><Card label="루미의 민트색 신발"><Art file="base" width={280}/></Card><div>{['기본형 그리기','3면도 그리기','응용 동작 그리기'].map(label=><div key={label} style={{margin:12,padding:'18px 52px',borderRadius:18,background:'#83d2be',fontSize:28,fontWeight:700}}>{label}</div>)}</div></div>;
+  if (kind === 'label') return <div style={row}>{[['수정 전','기본\n형\n그리\n기'],['수정 후','기본형\n그리기']].map(([label,words],i)=><Card key={label} label={label}><div style={{width:230,height:240,display:'grid',placeItems:'center',opacity:i === Number(second) ? 1 : .6}}><b style={{whiteSpace:'pre-line',fontSize:30,background:'#83d2be',borderRadius:14,padding:'12px 18px'}}>{words}</b></div></Card>)}</div>;
   if(kind === 'gallery') return <div style={row}>{['run','jump','wave'].map((f,i)=><Card key={f} label={['달리기','점프','손 흔들기'][i]}><Art file={f} width={260}/></Card>)}</div>;
   if(kind === 'records') return <Flow items={['학급 만들기','코드로 참여','학습 기록 저장']} ending={second}/>;
   if(kind === 'sheet') return <div style={{...rounded,width:950,padding:30}}><div style={{fontSize:23,fontWeight:700,color:teal,marginBottom:24}}>학습 기록표 · 구성 예시</div>
@@ -56,11 +57,11 @@ function Visual({kind, second, frame}) {
 
 function Scene({index}) {
   const frame = useCurrentFrame();
-  const [date, title, kind, a, b] = scenes[index];
+  const [chapter, title, kind, a, b] = scenes[index];
   const switchAt = timing[index][0] + 12;
   const second = frame >= switchAt;
-  return <AbsoluteFill style={{background:'#eef5ef',color:ink,fontFamily:'Malgun Gothic, sans-serif',padding:'28px 54px'}}>
-    <div style={{display:'flex',justifyContent:'space-between',color:teal,fontSize:19,fontWeight:700,letterSpacing:2}}><span>CHARACTER STUDIO　/　제작 기록</span><span>2026　·　{date}</span></div>
+  return <AbsoluteFill style={{background:chapter === '기능' ? '#edf2fa' : '#eef5ef',color:ink,fontFamily:'Malgun Gothic, sans-serif',padding:'28px 54px'}}>
+    <div style={{display:'flex',justifyContent:'space-between',color:teal,fontSize:19,fontWeight:700,letterSpacing:2}}><span>CHARACTER STUDIO　/　제작 기록</span><span>{chapter}　/　{index + 1}</span></div>
     <h1 style={{fontSize:49,margin:'15px 0 10px',letterSpacing:-2}}>{title}</h1>
     <div style={{...row,flex:1,opacity:Math.min(1,(frame+3)/10)}}><Visual kind={kind} second={second} frame={frame}/></div>
     <div style={{background:ink,borderRadius:18,height:135,boxSizing:'border-box',padding:'17px 36px',display:'flex',alignItems:'center',color:'white',fontSize:30,lineHeight:1.48,wordBreak:'keep-all'}}>{second ? b : a}</div>
