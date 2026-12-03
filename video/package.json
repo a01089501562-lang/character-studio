@@ -4,7 +4,8 @@
   "scripts": {
     "start": "remotion studio index.jsx",
     "render": "remotion render index.jsx Intro out/intro.mp4",
-    "render:process": "remotion render index.jsx ProcessFilm out/character-studio-process.mp4 --concurrency=4"
+    "render:process": "remotion render index.jsx ProcessFilm out/character-studio-process.mp4 --concurrency=4",
+    "render:trailer": "remotion render index.jsx Trailer out/character-studio-trailer.mp4 --concurrency=4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
