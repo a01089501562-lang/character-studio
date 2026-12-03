@@ -1,0 +1,89 @@
+import React from 'react';
+import {AbsoluteFill, Audio, Img, Loop, Series, interpolate, staticFile, useCurrentFrame} from 'remotion';
+
+const fps = 24;
+const green = '#145b50';
+const ink = '#192d31';
+const scenes = [
+  {title:'캐릭터 스튜디오를 만든 과정', before:'처음 만든 수업 페이지', after:'네 차시를 담은 수업 페이지', view:'home',
+    request:'과제 폴더의 디자인 이미지를 참고해서 웹페이지를 바꿔 줘.',
+    why:'학생이 첫 화면에서 수업의 흐름을 읽고, 바로 그림을 시작할 수 있게 하고 싶었어요.'},
+  {title:'색을 줄여 글을 읽기 쉽게', before:'미색 바탕과 보라색 강조', after:'밝은 바탕과 초록색 강조', view:'colors',
+    request:'참고 디자인을 적용하고, 실제 브라우저에서 화면을 확인해 줘.',
+    why:'오래 보는 수업 화면이라 눈이 편한 바탕을 골랐어요. 초록색은 작은 제목과 차시 표시에 썼어요.'},
+  {title:'루미를 감싸던 박스를 걷어내기', before:'오른쪽 카드 안의 루미', after:'제목 옆에 바로 놓인 루미', view:'hero',
+    request:'과제 폴더에 있는 디자인 이미지를 참고해서 첫 화면을 바꿔 줘.',
+    why:'루미는 남기고 테두리와 설명 상자를 덜어냈어요. 왼쪽의 수업 제목에 시선이 먼저 가길 바랐어요.'},
+  {title:'실습의 시작을 주황색으로', before:'보랏빛 사각 버튼', after:'주황색 둥근 버튼', view:'button',
+    request:'‘실습 시작하기’는 주황색으로, 글씨는 굵은 흰색으로 해 줘. 그림자는 없애 줘.',
+    why:'학생이 처음 누를 버튼에 발랄한 인상을 주고 싶었어요. 둥근 모양과 따뜻한 색을 골랐어요.'},
+  {title:'수업 사이에 숨어 있는 루미', before:'수업 제목만 표시', after:'빼꼼 루미와 발자국', view:'peek',
+    request:'빼꼼히 보이는 루미를 넣고 수업 제목의 발자국은 두 배 정도 키워 줘.',
+    why:'긴 수업 페이지를 내리다가 루미를 발견하는 재미가 있으면, 다음 활동까지 덜 지루해져요.'},
+  {title:'마지막 체크에 찍히는 도장', before:'항목을 하나씩 체크', after:'모두 끝내면 완성 도장', view:'stamp',
+    request:'프로젝트 체크리스트를 끝내면 완료 도장이 보이게 해 줘.',
+    why:'학생이 끝낸 일을 눈으로 확인하고, 작품을 제출할 자신감을 얻길 바랐어요.'},
+  {title:'축하가 울리는 순간 정하기', before:'작품 제출', after:'완료 확인 뒤 팡파르', view:'submit',
+    request:'체크리스트를 모두 마치고 실제 제출에 성공했을 때만 폭죽과 팡파르가 나오게 해 줘.',
+    why:'축하 소리를 들은 학생이 내 작품이 잘 도착했다고 믿을 수 있어야 해요.'},
+  {title:'교사와 학생이 같은 학급으로', before:'학급 참여 기능 없음', after:'교사 인증과 학생 참여 코드', view:'login',
+    request:'교사 계정으로 학급을 만들고, 학생이 참여 코드로 들어올 수 있는지 확인해 줘.',
+    why:'누가 어느 학급에 참여했는지 확인하면, 교사가 학생의 작업을 학급별로 관리할 수 있어요.'},
+  {title:'다음 수업까지 이어지는 기록', before:'기록 다운로드 기능 없음', after:'학습 기록과 제출 여부를 한 줄에', view:'records',
+    request:'학급 기록을 엑셀로 저장해 줘. 제출 현황은 학습 기록 시트의 맨 오른쪽 열에 넣어 줘.',
+    why:'교사가 표 한 줄에서 학생의 진행 상황과 제출 여부를 함께 보면, 다음 시간에 누구를 도울지 알 수 있어요.'},
+];
+export const walkthroughFrames = scenes.length * 15 * fps;
+const crop = {
+  home:[[0,0,1440],[0,0,1440]], colors:[[96,674,940],[75,791,940]],
+  hero:[[704,105,660],[705,164,660]], button:[[99,462,520],[69,561,520]],
+};
+function Capture({view, side}) {
+  const frame = useCurrentFrame();
+  const [x,y,width] = crop[view][side];
+  const zoom = 564 / width;
+  const top = view==='home' ? interpolate(frame,[0,345],[0,-58],{extrapolateRight:'clamp'}) : 0;
+  return <Img src={staticFile('process/'+['first.png','final.png'][side])}
+    style={{position:'absolute',width:1440*zoom,left:-x*zoom,top:-y*zoom+top}}/>;
+}
+const details = {
+  peek:['기본형 그리기','기본형 그리기'], stamp:['실습 체크리스트','완성!'],
+  submit:['작품 제출하기','제출 성공!'], login:['학급 연결 전','교사 인증 → 학급 개설'],
+  records:['학습 기록표 생성 전','학습 기록.xlsx'],
+};
+const notes = {
+  peek:['수업 안내','루미와 함께하는 수업 안내'], stamp:['☑ 기본형　☑ 3면도　☐ 응용 동작','☑ 기본형　☑ 3면도　☑ 응용 동작'],
+  submit:['작품 파일 선택 → 제출','체크 완료 → 제출 확인 → 축하'],
+  login:['','학생 → 참여 코드 입력 → 학급 참여'], records:['','학생　　 진행 상황　　 제출 여부'],
+};
+function Illustration({view,side}) {
+  const frame = useCurrentFrame();
+  return <div style={{position:'absolute',inset:0,padding:36,display:'flex',flexDirection:'column',justifyContent:'center',background:side?'#e1f1e7':'#f0efec',color:side?green:'#63676a'}}>
+    <small style={{fontSize:18,marginBottom:18}}>기능 설명도</small>
+    <strong style={{fontSize:side && view==='stamp'?66:34}}>{details[view][side]}</strong>
+    <div style={{fontSize:22,marginTop:18}}>{notes[view][side]}</div>
+    {side===1 && view==='peek' && <Img src={staticFile('process/lumi-peek.svg')} style={{position:'absolute',right:10,bottom:-8,width:130}}/>}
+    {side===1 && view==='submit' && Array.from({length:18},(_,i)=><i key={i} style={{position:'absolute',width:8,height:14,background:['#f99a43','#77bfac','#ba95d5'][i%3],left:12+i*30,top:((frame*0.8+i*41)%270)-12,transform:'rotate('+i*37+'deg)'}}/>)}
+  </div>;
+}
+function Chapter({scene,index}) {
+  const f = useCurrentFrame();
+  const reason = f>=168;
+  return <AbsoluteFill style={{padding:'30px 54px',fontFamily:'Malgun Gothic, sans-serif',color:ink,background:'#faf8f2'}}>
+    <div style={{display:'flex',justifyContent:'space-between',fontSize:20,color:green,fontWeight:700}}><span>캐릭터 스튜디오　/　제작 노트</span><span>{index+1} / {scenes.length}</span></div>
+    <h1 style={{fontSize:48,margin:'13px 0 20px',letterSpacing:-2}}>{scene.title}</h1>
+    <div style={{display:'flex',gap:28}}>{[0,1].map(side=><div key={side} style={{width:572}}>
+      <div style={{padding:'10px 16px',background:side?green:'#44434c',color:'white',fontSize:21,fontWeight:700,borderRadius:'13px 13px 0 0'}}>{side?'고친 후':'고치기 전'}　·　{crop[scene.view]?(side?'11월 29일':'11월 5일'):'기능 변화'}</div>
+      <div style={{height:272,position:'relative',overflow:'hidden',background:'white',border:'1px solid #d4d9d3'}}>{crop[scene.view]?<Capture view={scene.view} side={side}/>:<Illustration view={scene.view} side={side}/>}</div>
+      <div style={{fontSize:22,fontWeight:700,marginTop:10}}>{side?scene.after:scene.before}</div>
+    </div>)}</div>
+    <div style={{position:'absolute',left:54,right:54,bottom:42,background:ink,color:'white',borderRadius:16,padding:'17px 24px',minHeight:133}}>
+      <b style={{color:'#acdcca',fontSize:20}}>{reason?'바꾼 이유':'내가 AI에게 한 요청 · 요약'}</b>
+      <div style={{marginTop:7,fontWeight:600,fontSize:28,lineHeight:1.47,wordBreak:'keep-all'}}>{reason?scene.why:scene.request}</div>
+    </div>
+    <div style={{position:'absolute',bottom:18,left:54,width:1172,height:4,background:'#dce4db'}}><div style={{height:4,width:100*(index+f/360)/scenes.length+'%',background:green}}/></div>
+  </AbsoluteFill>;
+}
+export function Walkthrough() {
+  return <><Loop durationInFrames={1440}><Audio src={staticFile('trailer-score.wav')} volume={f=>0.46*Math.min(1,(walkthroughFrames-f)/48)}/></Loop><Series>{scenes.map((s,i)=><Series.Sequence key={s.view} durationInFrames={360}><Chapter scene={s} index={i}/></Series.Sequence>)}</Series></>;
+}
