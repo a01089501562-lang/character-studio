@@ -3,11 +3,11 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 
 const scenes = [
-  ['캐릭터 스튜디오', '학생은 캐릭터를 그리고,\n교사는 성장을 봐요.', '그림 실습과 학습 기록을 한곳에서 만나요.', 'wave', 9],
+  ['캐릭터 스튜디오', '학생은 캐릭터를 그리고,\n교사는 성장을 봐요.', '캐릭터 스튜디오에 오신걸 환영합니다. 함께 보실까요?', 'wave', 9],
   ['기본형', '첫 선은 루미와 함께', '얼굴과 몸의 비율을 살펴보고\n안내선을 따라 기본형을 그려요.', 'base-guide', 9],
   ['턴어라운드', '옆에서 보면\n어떤 모습일까요?', '같은 캐릭터를 여러 방향에서 그리며\n입체적인 모양을 익혀요.', 'turnaround', 10],
   ['동작 연습', '같은 루미, 다른 몸짓', '팔과 다리의 방향을 바꿔\n인사하고 달리고 뛰는 모습을 표현해요.', 'poses', 10],
-  ['작품 제출', '내 손으로 완성!', '완성한 작품을 제출하면\n팡파레가 실습의 끝을 축하해요.', 'jump', 8],
+  ['작품 제출', '내 손으로 완성!', '완성한 작품을 제출하면 팡파레가 울려요.', 'jump', 8],
   ['학습 기록', '오늘 어디까지 했을까?', '교사는 학생의 진행 상황을 확인하고\n학습 기록을 엑셀로 내려받을 수 있어요.', 'record', 8],
   ['캐릭터 스튜디오', '나만의 캐릭터를\n그려 볼까요?', '첫 화면에서 ‘실습 시작하기’를 눌러 보세요.', 'final', 6],
 ];
@@ -35,7 +35,7 @@ function Scene({scene, index}) {
        art==='record'?<div style={{width:'82%',background:'white',borderRadius:20,padding:25,color:green}}><strong style={{fontSize:28}}>내 학습 기록</strong>{['기본형','턴어라운드','동작 연습'].map((s,i)=><div key={s} style={{marginTop:20,fontSize:23}}>{s}<div style={{height:9,background:'#dce9df',borderRadius:6,marginTop:5}}><div style={{height:'100%',borderRadius:6,width:Math.min(100,Math.max(0,(f-i*15)*3))+'%',background:'#429269'}}/></div></div>)}</div>:
        <Art name={art==='poses'?pose:art} style={{width:'94%',height:'95%',transform:'translateY('+Math.sin(f/16)*4+'px)'}}/>}
     </div>
-    <div style={{position:'absolute',top:586,left:60,right:60,textAlign:'center',fontWeight:700,fontSize:32}}><Sequence from={18} layout="none"><Narration film="trailer" index={index} text={copy}/></Sequence></div>
+    <div style={{position:'absolute',top:586,left:60,right:60,textAlign:'center',fontWeight:700,fontSize:32}}><Sequence from={0} layout="none"><Narration film="trailer" index={index} text={copy}/></Sequence></div>
     <div style={{position:'absolute',left:60,right:60,bottom:50,display:'flex',gap:9}}>{scenes.map((s,i)=><div key={i} style={{height:6,flex:s[4],background:dark?'#42745d':'#d5decf',borderRadius:4,overflow:'hidden'}}><div style={{background:dark?orange:green,height:'100%',width:(i<index?100:i===index?100*f/(seconds*fps-1):0)+'%'}}/></div>)}</div>
   </AbsoluteFill>;
 }
