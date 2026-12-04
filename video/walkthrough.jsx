@@ -10,7 +10,7 @@ const scenes = [
     request:'캐릭터 스튜디오를 만든 과정을 소개합니다. 원하는 이미지를 주고 웹 페이지의 디자인을 바꿔보았어요.',
     why:'학생이 첫 화면에서 수업의 흐름을 읽고 바로 그림을 시작할 수 있게 하고 싶었어요.'},
   {title:'색을 줄여 글을 읽기 쉽게', before:'미색 바탕과 보라색 강조', after:'밝은 바탕과 초록색 강조', view:'colors',
-    request:'참고 디자인을 적용하고, 실제 브라우저에서 화면을',
+    request:null,
     why:'오래 보는 수업 화면이라 눈이 편한 바탕을 골랐어요. 초록색은 작은 제목과 차시 표시에 썼어요.'},
   {title:'루미를 감싸던 박스를 걷어내기', before:'오른쪽 카드 안의 루미', after:'제목 옆에 바로 놓인 루미', view:'hero',
     request:'과제 폴더에 있는 디자인 이미지를 참고해서 첫 화면을 바꿔보았어요.',
@@ -78,10 +78,10 @@ function Chapter({scene,index}) {
       <div style={{height:272,position:'relative',overflow:'hidden',background:'white',border:'1px solid #d4d9d3'}}>{crop[scene.view]?<Capture view={scene.view} side={side}/>:<Illustration view={scene.view} side={side}/>}</div>
       <div style={{fontSize:22,fontWeight:700,marginTop:10}}>{side?scene.after:scene.before}</div>
     </div>)}</div>
-    <div style={{position:'absolute',left:54,right:54,bottom:42,background:ink,color:'white',borderRadius:16,padding:'17px 24px',minHeight:133}}>
+    {(reason || scene.request) && <div style={{position:'absolute',left:54,right:54,bottom:42,background:ink,color:'white',borderRadius:16,padding:'17px 24px',minHeight:133}}>
       <b style={{color:'#acdcca',fontSize:20}}>{reason?'바꾼 이유':'제작 과정'}</b>
       <div style={{marginTop:7,fontWeight:600,fontSize:28,lineHeight:1.47,wordBreak:'keep-all'}}><Sequence from={0} durationInFrames={168} layout="none"><Narration film="making-of" index={index*2} text={scene.request}/></Sequence><Sequence from={168} layout="none"><Narration film="making-of" index={index*2+1} text={scene.why}/></Sequence></div>
-    </div>
+    </div>}
     <div style={{position:'absolute',bottom:18,left:54,width:1172,height:4,background:'#dce4db'}}><div style={{height:4,width:100*(index+f/360)/scenes.length+'%',background:green}}/></div>
   </AbsoluteFill>;
 }
