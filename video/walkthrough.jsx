@@ -57,8 +57,14 @@ const notes = {
   submit:['작품 파일 선택 → 제출','체크 완료 → 제출 확인 → 축하'],
   login:['','학생 → 참여 코드 입력 → 학급 참여'], records:['','학생　　 진행 상황　　 제출 여부'],
 };
+const afterCaptures = {stamp: 'checklist-complete.png', login: 'class-record.png'};
+
 function Illustration({view,side}) {
   const frame = useCurrentFrame();
+  if (side && afterCaptures[view]) {
+    return <Img src={staticFile('process/' + afterCaptures[view])}
+      style={{width:'100%',height:'100%',objectFit:'contain'}}/>;
+  }
   return <div style={{position:'absolute',inset:0,padding:36,display:'flex',flexDirection:'column',justifyContent:'center',background:side?'#e1f1e7':'#f0efec',color:side?green:'#63676a'}}>
     <small style={{fontSize:18,marginBottom:18}}>기능 설명도</small>
     <strong style={{fontSize:side && view==='stamp'?66:34}}>{details[view][side]}</strong>
