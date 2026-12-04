@@ -1,3 +1,4 @@
+import {Narration} from './narration';
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
 
@@ -28,19 +29,19 @@ function Scene({scene, index}) {
     <div style={{position:'absolute',left:60,top:185,width:635,transform:'translateY('+((1-enter)*14)+'px)'}}>
       <span style={{display:'inline-block',borderRadius:22,padding:'6px 18px',background:orange,color:green,fontSize:23,fontWeight:800}}>{label}</span>
       <h1 style={{whiteSpace:'pre-line',fontSize:53,lineHeight:1.33,letterSpacing:-3,margin:'23px 0'}}>{title}</h1>
-      <div style={{fontSize:26,lineHeight:1.65,whiteSpace:'pre-line'}}>{copy}</div>
     </div>
     <div style={{position:'absolute',right:55,top:135,width:500,height:425,borderRadius:36,backgroundColor:'#e5f2d9',backgroundImage:'radial-gradient(#b7d4b6 2px, transparent 2px)',backgroundSize:'22px 22px',overflow:'hidden',display:'flex',alignItems:'center',justifyContent:'center'}}>
       {art==='final'?<Img src={staticFile('process/final.png')} style={{width:'95%',borderRadius:8}}/>:
        art==='record'?<div style={{width:'82%',background:'white',borderRadius:20,padding:25,color:green}}><strong style={{fontSize:28}}>내 학습 기록</strong>{['기본형','턴어라운드','동작 연습'].map((s,i)=><div key={s} style={{marginTop:20,fontSize:23}}>{s}<div style={{height:9,background:'#dce9df',borderRadius:6,marginTop:5}}><div style={{height:'100%',borderRadius:6,width:Math.min(100,Math.max(0,(f-i*15)*3))+'%',background:'#429269'}}/></div></div>)}</div>:
        <Art name={art==='poses'?pose:art} style={{width:'94%',height:'95%',transform:'translateY('+Math.sin(f/16)*4+'px)'}}/>}
     </div>
+    <div style={{position:'absolute',top:586,left:60,right:60,textAlign:'center',fontWeight:700,fontSize:32}}><Sequence from={18} layout="none"><Narration film="trailer" index={index} text={copy}/></Sequence></div>
     <div style={{position:'absolute',left:60,right:60,bottom:50,display:'flex',gap:9}}>{scenes.map((s,i)=><div key={i} style={{height:6,flex:s[4],background:dark?'#42745d':'#d5decf',borderRadius:4,overflow:'hidden'}}><div style={{background:dark?orange:green,height:'100%',width:(i<index?100:i===index?100*f/(seconds*fps-1):0)+'%'}}/></div>)}</div>
   </AbsoluteFill>;
 }
 export function Trailer() {
   let start = 0;
-  return <AbsoluteFill><Audio src={staticFile('trailer-score.wav')}/>{scenes.map((scene,index)=>{
+  return <AbsoluteFill><Audio src={staticFile('trailer-score.wav')} volume={0.16}/>{scenes.map((scene,index)=>{
     const from = start;
     start += scene[4]*fps;
     return <Sequence key={index} from={from} durationInFrames={scene[4]*fps}><Scene scene={scene} index={index}/></Sequence>;

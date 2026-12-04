@@ -1,5 +1,6 @@
+import {Narration} from './narration';
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Loop, Series, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, Loop, Sequence, Series, interpolate, staticFile, useCurrentFrame} from 'remotion';
 
 const fps = 24;
 const green = '#145b50';
@@ -79,11 +80,11 @@ function Chapter({scene,index}) {
     </div>)}</div>
     <div style={{position:'absolute',left:54,right:54,bottom:42,background:ink,color:'white',borderRadius:16,padding:'17px 24px',minHeight:133}}>
       <b style={{color:'#acdcca',fontSize:20}}>{reason?'바꾼 이유':'내가 AI에게 한 요청 · 요약'}</b>
-      <div style={{marginTop:7,fontWeight:600,fontSize:28,lineHeight:1.47,wordBreak:'keep-all'}}>{reason?scene.why:scene.request}</div>
+      <div style={{marginTop:7,fontWeight:600,fontSize:28,lineHeight:1.47,wordBreak:'keep-all'}}><Sequence from={4} durationInFrames={164} layout="none"><Narration film="making-of" index={index*2} text={scene.request}/></Sequence><Sequence from={172} layout="none"><Narration film="making-of" index={index*2+1} text={scene.why}/></Sequence></div>
     </div>
     <div style={{position:'absolute',bottom:18,left:54,width:1172,height:4,background:'#dce4db'}}><div style={{height:4,width:100*(index+f/360)/scenes.length+'%',background:green}}/></div>
   </AbsoluteFill>;
 }
 export function Walkthrough() {
-  return <><Loop durationInFrames={1440}><Audio src={staticFile('trailer-score.wav')} volume={f=>0.46*Math.min(1,(walkthroughFrames-f)/48)}/></Loop><Series>{scenes.map((s,i)=><Series.Sequence key={s.view} durationInFrames={360}><Chapter scene={s} index={i}/></Series.Sequence>)}</Series></>;
+  return <><Loop durationInFrames={1440}><Audio src={staticFile('trailer-score.wav')} volume={f=>0.14*Math.min(1,(walkthroughFrames-f)/48)}/></Loop><Series>{scenes.map((s,i)=><Series.Sequence key={s.view} durationInFrames={360}><Chapter scene={s} index={i}/></Series.Sequence>)}</Series></>;
 }
