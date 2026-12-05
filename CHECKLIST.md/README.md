@@ -1,7 +1,7 @@
 # CHECKLIST
 
 - 앱 이름: 캐릭터 스튜디오
-- 배포 주소: https://github.com/a01089501562-lang/character-studio
+- 배포 주소: https://a01089501562-lang.github.io/character-studio/
 
 | 축 | 항목 | AI가 처음 준 것 | 내가 바꾼 것 | 바꾼 이유 |
 |---|---|---|---|---|
