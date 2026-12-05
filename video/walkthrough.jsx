@@ -78,7 +78,13 @@ function Illustration({view,side}) {
   }
   return <div style={{position:'absolute',inset:0,padding:36,display:'flex',flexDirection:'column',justifyContent:'center',background:side?'#e1f1e7':'#f0efec',color:side?green:'#63676a'}}>
     <small style={{fontSize:18,marginBottom:18}}>기능 설명도</small>
-    <strong style={{fontSize:side && view==='stamp'?66:34}}>{details[view][side]}</strong>
+    <strong style={{fontSize:side && view==='stamp'?66:34}}>{details[view][side]}
+      {side === 1 && view === 'peek' && <span aria-label="루미 발자국" role="img" style={{
+        display:'inline-block', verticalAlign:'middle', marginLeft:14, width:20, height:38,
+        borderRadius:'60% 48% 42% 46%', transform:'rotate(23deg)',
+        background:'linear-gradient(to bottom, #8ed6bc 62%, transparent 62% 73%, #8ed6bc 73%)',
+      }}/>}
+    </strong>
     <div style={{fontSize:22,marginTop:18}}>{notes[view][side]}</div>
     {side===1 && view==='peek' && <Img src={staticFile('process/lumi-peek.svg')} style={{position:'absolute',right:10,bottom:-8,width:130}}/>}
     {side===1 && view==='submit' && Array.from({length:18},(_,i)=><i key={i} style={{position:'absolute',width:8,height:14,background:['#f99a43','#77bfac','#ba95d5'][i%3],left:12+i*30,top:((frame*0.8+i*41)%270)-12,transform:'rotate('+i*37+'deg)'}}/>)}
