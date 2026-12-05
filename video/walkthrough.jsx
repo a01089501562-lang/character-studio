@@ -33,6 +33,15 @@ const scenes = [
   {title:'다음 수업까지 이어지는 기록', before:'기록 다운로드 기능 없음', after:'학습 기록과 제출 여부를 한 줄에', view:'records',
     request:'학생별 학급기록 과 제출현황을 엑셀파일로 한눈에 볼 수 있게 했어요.',
     why:'교사가 학생별로 진도를 확인하고 적절한 도움을 줄 수 있도록 했어요.'},
+  {title:'수업에서 바로 그리기', before:'두 차시 · 캔버스 탭 없음', after:'네 차시 · 새캔버스 탭', view:'classroom',
+    request:'두 차시였던 수업을 네 차시로 늘렸어요.',
+    why:'새캔버스 탭을 열면 수업 설명을 읽은 자리에서 바로 그릴 수 있어요.'},
+  {title:'밑그림부터 세 작품 제출까지', before:'기본 드로잉 · 파일 두 개', after:'레이어와 팔레트 · 파일 세 개', view:'artwork',
+    request:'레이어로 밑그림과 채색을 나누고, 팔레트에서 색을 고르게 했어요.',
+    why:'수업이 늘면서 기본형, 삼면도, 응용 동작까지 세 파일을 함께 내도록 바꿨어요.'},
+  {title:'학생에게는 축하를, 교사에게는 기록을', before:'효과음 없음', after:'제출 효과음과 학급별 기록', view:'feedback',
+    request:'제출에 성공하면 팡파르가 울려 학생이 완성을 느낄 수 있어요.',
+    why:'학습 메모와 완료 체크, 제출 기록을 데이터베이스에 저장해 교사가 진도를 확인해요.'},
 ];
 export const walkthroughFrames = scenes.length * 15 * fps;
 const crop = {
@@ -48,11 +57,13 @@ function Capture({view, side}) {
     style={{position:'absolute',width:1440*zoom,left:-x*zoom,top:-y*zoom+top}}/>;
 }
 const details = {
+  classroom:['2차시','4차시'], artwork:['드로잉 도구','레이어 · 색상 팔레트'], feedback:['작품 제출','제출 성공 → 팡파르'],
   peek:['기본형 그리기','기본형 그리기'], stamp:['실습 체크리스트','완성!'],
   submit:['작품 제출하기','제출 성공!'], login:['학급 연결 전','교사 인증 → 학급 개설'],
   records:['학습 기록표 생성 전','학습 기록.xlsx'],
 };
 const notes = {
+  classroom:['수업 안내 읽기','수업 안내 → 새캔버스 → 그리기'], artwork:['제출 파일 2개','기본형 ＋ 삼면도 ＋ 응용 동작'], feedback:['소리 안내 없음','학급별 DB · 메모 / 완료 체크 / 제출 기록'],
   peek:['수업 안내','루미와 함께하는 수업 안내'], stamp:['☑ 기본형　☑ 3면도　☐ 응용 동작','☑ 기본형　☑ 3면도　☑ 응용 동작'],
   submit:['작품 파일 선택 → 제출','체크 완료 → 제출 확인 → 축하'],
   login:['','학생 → 참여 코드 입력 → 학급 참여'], records:['','학생　　 진행 상황　　 제출 여부'],
