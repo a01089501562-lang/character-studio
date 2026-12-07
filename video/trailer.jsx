@@ -9,8 +9,8 @@ const scenes = [
   ['턴어라운드', '옆에서 보면\n어떤 모습일까요?', '같은 캐릭터를 여러 방향에서 그리며\n입체적인 모양을 익혀요.', 'turnaround', 9],
   ['동작 연습', '같은 루미, 다른 몸짓', '팔과 다리의 방향을 바꿔\n인사하고 달리고 뛰는 모습을 표현해요.', 'poses', 8],
   ['작품 제출', '내 손으로 완성!', '완성한 작품을 제출하면 팡파레가 울려요.', 'jump', 8],
-  ['학습 기록', '오늘 어디까지 했을까?', '교사는 학생의 진행 상황을 확인하고\n학습 기록을 엑셀로 내려받을 수 있어요.', 'record', 8],
-  ['캐릭터 스튜디오', '나만의 캐릭터를\n그려 볼까요?', '첫 화면에서 ‘실습 시작하기’를 눌러 보세요.', 'final', 8.5],
+  ['학습 기록', '오늘 어디까지 했을까?', '교사는 학생의 진행 상황을 확인하고\n학습 기록을 엑셀로 내려받을 수 있어요.', 'record', 6.5],
+  ['캐릭터 스튜디오', '나만의 캐릭터를\n그려 볼까요?', '첫 화면에서 ‘실습 시작하기’를 눌러 보세요.', 'final', 10],
 ];
 const fps = 24;
 export const trailerFrames = scenes.reduce((total, scene) => total + scene[4] * fps, 0);
@@ -39,6 +39,7 @@ function Scene({scene, index}) {
     </div>
     <div style={{position:'absolute',top:art==='final'?564:586,left:60,right:60,textAlign:'center',fontWeight:700,fontSize:32}}><Sequence from={0} layout="none"><Narration film="trailer" index={index} text={copy}/></Sequence>
       {art === 'final' && <Sequence from={durations.trailer[index]} layout="none">
+        <Audio src={staticFile('narration/trailer-7.wav')}/>
         <span style={{fontSize:30,lineHeight:1.35}}>캐릭터 스튜디오는 교사와 학생이 함께 작품을 공유하고<br/>활동할 수 있는 웹페이지에요.</span>
       </Sequence>}
     </div>
