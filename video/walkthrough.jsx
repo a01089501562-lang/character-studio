@@ -46,7 +46,13 @@ const scenes = [
 ];
 const closingText = '지금까지 캐릭터 스튜디오 웹페이지를 만든 과정을 시청해 주셔서 감사합니다.';
 const closingFrames = durations['making-of'][24];
-export const walkthroughFrames = scenes.length * 15 * fps + closingFrames;
+const chapterTiming = scenes.map((scene, index) => {
+  const audioFrames = durations['making-of'];
+  const reasonStart = scene.request ? audioFrames[index * 2] + fps : 0;
+  const length = reasonStart + audioFrames[index * 2 + 1] + 2 * fps;
+  return {reasonStart, length};
+});
+export const walkthroughFrames = chapterTiming.reduce((total, chapter) => total + chapter.length, closingFrames);
 const crop = {
   home:[[0,0,1440],[0,0,1440]], colors:[[96,674,940],[75,791,940]],
   hero:[[704,105,660],[705,164,660]], button:[[99,462,520],[69,561,520]],
@@ -95,7 +101,8 @@ function Illustration({view,side}) {
 }
 function Chapter({scene,index}) {
   const f = useCurrentFrame();
-  const reason = f>=168;
+  const {reasonStart, length} = chapterTiming[index];
+  const reason = f >= reasonStart;
   return <AbsoluteFill style={{padding:'30px 54px',fontFamily:'Malgun Gothic, sans-serif',color:ink,background:'#faf8f2'}}>
     <div style={{display:'flex',justifyContent:'space-between',fontSize:20,color:green,fontWeight:700}}><span>캐릭터 스튜디오　/　제작 노트</span><span>{index+1} / {scenes.length}</span></div>
     <h1 style={{fontSize:48,margin:'13px 0 20px',letterSpacing:-2}}>{scene.title}</h1>
@@ -106,13 +113,13 @@ function Chapter({scene,index}) {
     </div>)}</div>
     {(reason || scene.request) && <div style={{position:'absolute',left:54,right:54,bottom:42,background:ink,color:'white',borderRadius:16,padding:'17px 24px',minHeight:133}}>
       <b style={{color:'#acdcca',fontSize:20}}>{reason?'바꾼 이유':'제작 과정'}</b>
-      <div style={{marginTop:7,fontWeight:600,fontSize:28,lineHeight:1.47,wordBreak:'keep-all'}}><Sequence from={0} durationInFrames={168} layout="none"><Narration film="making-of" index={index*2} text={scene.request}/></Sequence><Sequence from={168} layout="none"><Narration film="making-of" index={index*2+1} text={scene.why}/></Sequence></div>
+      <div style={{marginTop:7,fontWeight:600,fontSize:28,lineHeight:1.47,wordBreak:'keep-all'}}>{scene.request && <Sequence durationInFrames={reasonStart} layout="none"><Narration film="making-of" index={index*2} text={scene.request}/></Sequence>}<Sequence from={reasonStart} layout="none"><Narration film="making-of" index={index*2+1} text={scene.why}/></Sequence></div>
     </div>}
-    <div style={{position:'absolute',bottom:18,left:54,width:1172,height:4,background:'#dce4db'}}><div style={{height:4,width:100*(index+f/360)/scenes.length+'%',background:green}}/></div>
+    <div style={{position:'absolute',bottom:18,left:54,width:1172,height:4,background:'#dce4db'}}><div style={{height:4,width:100*(index+f/length)/scenes.length+'%',background:green}}/></div>
   </AbsoluteFill>;
 }
 export function Walkthrough() {
-  return <><Loop durationInFrames={1440}><Audio src={staticFile('trailer-score.wav')} volume={f=>0.14*Math.min(1,(walkthroughFrames-f)/48)}/></Loop><Series>{scenes.map((s,i)=><Series.Sequence key={s.view} durationInFrames={360}><Chapter scene={s} index={i}/></Series.Sequence>)}
+  return <><Loop durationInFrames={1440}><Audio src={staticFile('trailer-score.wav')} volume={f=>0.14*Math.min(1,(walkthroughFrames-f)/48)}/></Loop><Series>{scenes.map((s,i)=><Series.Sequence key={s.view} durationInFrames={chapterTiming[i].length}><Chapter scene={s} index={i}/></Series.Sequence>)}
     <Series.Sequence durationInFrames={closingFrames}>
       <AbsoluteFill style={{background:'#faf8f2', color:ink, alignItems:'center', justifyContent:'center', gap:32, fontFamily:'Malgun Gothic, sans-serif'}}>
         <Img src={staticFile('process/wave.svg')} style={{height:290}}/>
