@@ -1,4 +1,5 @@
 import {Narration} from './narration';
+import durations from './narration-frames.json';
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Loop, Sequence, Series, interpolate, staticFile, useCurrentFrame} from 'remotion';
 
@@ -43,7 +44,9 @@ const scenes = [
     request:'제출에 성공하면 팡파르가 울려 학생이 완성을 느낄 수 있어요.',
     why:'학습 메모와 완료 체크, 제출 기록을 데이터베이스에 저장해 교사가 진도를 확인해요.'},
 ];
-export const walkthroughFrames = scenes.length * 15 * fps;
+const closingText = '지금까지 캐릭터 스튜디오 웹페이지를 만든 과정을 시청해 주셔서 감사합니다.';
+const closingFrames = durations['making-of'][24];
+export const walkthroughFrames = scenes.length * 15 * fps + closingFrames;
 const crop = {
   home:[[0,0,1440],[0,0,1440]], colors:[[96,674,940],[75,791,940]],
   hero:[[704,105,660],[705,164,660]], button:[[99,462,520],[69,561,520]],
@@ -109,5 +112,14 @@ function Chapter({scene,index}) {
   </AbsoluteFill>;
 }
 export function Walkthrough() {
-  return <><Loop durationInFrames={1440}><Audio src={staticFile('trailer-score.wav')} volume={f=>0.14*Math.min(1,(walkthroughFrames-f)/48)}/></Loop><Series>{scenes.map((s,i)=><Series.Sequence key={s.view} durationInFrames={360}><Chapter scene={s} index={i}/></Series.Sequence>)}</Series></>;
+  return <><Loop durationInFrames={1440}><Audio src={staticFile('trailer-score.wav')} volume={f=>0.14*Math.min(1,(walkthroughFrames-f)/48)}/></Loop><Series>{scenes.map((s,i)=><Series.Sequence key={s.view} durationInFrames={360}><Chapter scene={s} index={i}/></Series.Sequence>)}
+    <Series.Sequence durationInFrames={closingFrames}>
+      <AbsoluteFill style={{background:'#faf8f2', color:ink, alignItems:'center', justifyContent:'center', gap:32, fontFamily:'Malgun Gothic, sans-serif'}}>
+        <Img src={staticFile('process/wave.svg')} style={{height:290}}/>
+        <div style={{background:ink, color:'white', borderRadius:16, padding:'20px 32px'}}>
+          <Narration film="making-of" index={24} text={closingText}/>
+        </div>
+      </AbsoluteFill>
+    </Series.Sequence>
+  </Series></>;
 }
